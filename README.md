@@ -110,8 +110,18 @@ sozinhas a cada push no `main`.)
 - todo endereço que não é arquivo nem pasta desta página continua indo para o WordPress:
   /lp1, as páginas antigas, o painel.
 
-Os redirecionamentos da troca de 16/11 (/lp1 e /primeira-visita para fono e TO) entram
-nesse mesmo bloco, em `hospedagem/htaccess-raiz.conf`, e vão ao ar com uma publicação.
+Os redirecionamentos que descontinuam a /lp1 estão nesse mesmo bloco, em
+`hospedagem/htaccess-raiz.conf`, desde 12/2026, e vão ao ar com a publicação da home:
+
+| De | Para |
+| --- | --- |
+| /lp1 com `utm_content=200634454234` (FONO) ou `197778577821` (FONOAUDIOLOGIA) | /fonoaudiologia-salvador/ (301) |
+| /lp1 com `utm_content=203827881070` (T.O) | /terapia-ocupacional-salvador/ (301) |
+| /lp1 com qualquer outra coisa | / (301) |
+| /primeira-visita (QR code) | /fonoaudiologia-salvador/ (302) |
+
+A query string vai junto (UTMs, gclid). Testado num Apache local com o `.htaccess` do
+WordPress embaixo, antes de publicar.
 
 **Segredos** (em **Settings > Secrets and variables > Actions**, iguais nos três
 repositórios da Despertar):
