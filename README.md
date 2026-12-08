@@ -6,6 +6,11 @@ continua no ar para o resto do site.
 
 - **Conteúdo:** o pacote aprovado `pacote-wordpress-despertar-v2.zip`, anexo da tarefa
   [[Despertar] Subir as 3 páginas novas do site](https://app.clickup.com/t/17tkuw63mv7).
+- **Ajustes de 12/2026:** a cliente pediu mudanças de texto e de estrutura (PDF "Ajustes no
+  site" e áudios sobre o processo de atendimento). Foram aplicados direto em `conteudo/`,
+  que passou a ser a fonte do texto: a equipe de acolhimento como primeiro contato,
+  anamnese com os pais, nota fiscal mensal, pedido médico, frequência das sessões e
+  WhatsApp. A comparação pixel a pixel abaixo vale para a versão anterior a eles.
 - **Prévia aprovada:** [Principal](https://claude.ai/artifact/DFxizHUCcpNYUvfKUohzWc).
   A página gerada aqui foi comparada pixel a pixel com essa prévia, no celular (390 px)
   e no desktop (1280 px): sem diferença.
@@ -44,7 +49,7 @@ LEAD_WEBHOOK_URL=https://seu-webhook-de-teste php -S 127.0.0.1:8080 -t out
 
 | Arquivo | O que é |
 | --- | --- |
-| `conteudo/pagina.html` e `conteudo/dsp-lp.css` | O HTML (o `home.html` do pacote) e o CSS, **idênticos ao aprovado**. Não edite à mão |
+| `conteudo/pagina.html` e `conteudo/dsp-lp.css` | O HTML (que veio do `home.html` do pacote) e o CSS. Desde 12/2026 os ajustes da cliente são feitos aqui. O CSS é igual nas três páginas |
 | `public/imagens/` | As 11 imagens do pacote que a home usa, com os nomes originais (as de fono e TO ficam nos repositórios delas) |
 | `src/components/PaginaDoPacote.tsx` | Transforma o HTML do pacote na página e troca só o que dependia do WordPress |
 | `src/components/Formulario.tsx` | O formulário "Primeira conversa", com a marcação da prévia aprovada |
@@ -63,6 +68,8 @@ LEAD_WEBHOOK_URL=https://seu-webhook-de-teste php -S 127.0.0.1:8080 -t out
 | `.github/workflows/` | As automações de publicação e de teste de conexão |
 
 ### Pacote novo
+
+Um pacote novo apaga os ajustes de 12/2026 que não estiverem nele. Compare antes de trocar.
 
 1. Troque `conteudo/pagina.html` (o `home.html` do pacote) e `conteudo/dsp-lp.css` pelos
    novos e as imagens em `public/imagens/`.

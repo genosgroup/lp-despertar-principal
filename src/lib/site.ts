@@ -15,7 +15,7 @@ export const BASE_PATH = "";
 export const URL_DA_PAGINA = "https://despertaresi.com.br/";
 
 /** Foto do topo: carrega primeiro e com prioridade, porque e o LCP no celular. */
-export const FOTO_PRINCIPAL = "dsp-lp-home-mayara.webp";
+export const FOTO_PRINCIPAL = "dsp-lp-recepcao.webp";
 
 /**
  * Para onde o formulario manda o lead: public/api/lead/index.php, que repassa

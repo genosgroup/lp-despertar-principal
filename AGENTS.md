@@ -76,8 +76,10 @@ na raiz nem use `--delete` fora das pastas dela (`_next`, `imagens`, `api/lead`)
 `.htaccess` da raiz só recebe o bloco de `hospedagem/htaccess-raiz.conf`, aplicado por
 `hospedagem/aplicar-htaccess.sh` com backup. Os redirecionamentos da troca entram nesse bloco.
 
-O HTML e o CSS da página vêm do pacote aprovado e ficam em `conteudo/`, sem edição à mão.
-Para mudar texto, troque o pacote inteiro. Detalhes no `README.md`.
+O HTML e o CSS da página ficam em `conteudo/`. Vieram do pacote aprovado (v2) e, desde
+12/2026, recebem direto aqui os ajustes pedidos pela cliente: `conteudo/` é a fonte do
+texto, não o pacote. O CSS é igual nas três páginas: mexeu nele, leve para as outras duas.
+Detalhes no `README.md`.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

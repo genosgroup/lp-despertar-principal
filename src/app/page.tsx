@@ -3,7 +3,7 @@ import PaginaDoPacote from "@/components/PaginaDoPacote";
 
 const TITULO = "Clínica Despertar · Saúde integrada na Pituba, Salvador";
 const DESCRICAO =
-  "Clínica interdisciplinar na Pituba, Salvador, da criança ao idoso. Fono, terapia ocupacional, psicologia e mais, com escuta antes de qualquer rótulo.";
+  "Clínica de saúde interdisciplinar na Pituba, Salvador, do bebê ao idoso. Fono, terapia ocupacional, psicologia e mais, com escuta antes de qualquer rótulo.";
 
 export const metadata: Metadata = {
   title: TITULO,
