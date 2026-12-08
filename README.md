@@ -183,7 +183,6 @@ repassa para uma **automação no n8n**, que cria o card no Kommo. O webhook des
   "whatsapp": "5571999990000",
   "idade": "Criança de 2 a 4",
   "quem_indicou": "Pediatra ou neuropediatra",
-  "interesse": "Agendar atendimento",
   "utm_source": "google",
   "utm_medium": "cpc",
   "utm_campaign": "...",
@@ -201,10 +200,10 @@ repassa para uma **automação no n8n**, que cria o card no Kommo. O webhook des
 - `idade` vai para o campo **"Idade da criança"** do Kommo, o mesmo nas três páginas,
   como diz a tarefa. Aqui a pergunta é "Para quem é o atendimento?", porque a principal
   também atende adulto e idoso. O campo foi criado no Kommo em 10/11.
-- `interesse` diz qual botão trouxe a pessoa ao formulário: "Agendar atendimento" ou
-  "Conhecer melhor os serviços" (`data-interesse` no HTML). Não há botão de paciente que
-  abra o WhatsApp direto: o WhatsApp não leva UTM para o Kommo, então todo contato passa
-  pelo formulário. O n8n põe o `interesse` na nota do card.
+- Todo contato de paciente passa pelo formulário, porque o WhatsApp não leva UTM para o
+  Kommo. Não há botão de WhatsApp para paciente, nem na confirmação depois do envio: o card
+  já foi criado, e um segundo contato pelo WhatsApp duplicaria o lead. O WhatsApp só
+  aparece se o envio falhar (para o lead não se perder) e na área para profissionais.
 - O JSON é o mesmo nas três páginas, então a automação trata as três do mesmo jeito.
 - O WhatsApp já vai com o 55 na frente.
 - Os nomes das UTMs, do gclid e do fbclid são os dos campos de rastreio que já existem no
