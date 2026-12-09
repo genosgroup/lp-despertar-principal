@@ -115,13 +115,16 @@ Os redirecionamentos que descontinuam a /lp1 estão nesse mesmo bloco, em
 
 | De | Para |
 | --- | --- |
-| /lp1 com `utm_content=200634454234` (FONO) ou `197778577821` (FONOAUDIOLOGIA) | /fonoaudiologia-salvador/ (301) |
-| /lp1 com `utm_content=203827881070` (T.O) | /terapia-ocupacional-salvador/ (301) |
-| /lp1 com qualquer outra coisa | / (301) |
+| /lp1 com `utm_content=200634454234` (FONO) ou `197778577821` (FONOAUDIOLOGIA), ou escrito `fono`/`fonoaudiologia` | /fonoaudiologia-salvador/ (301) |
+| /lp1 com `utm_content=203827881070` (T.O), ou escrito `to`/`t.o`/`terapia-ocupacional` | /terapia-ocupacional-salvador/ (301) |
+| /lp1 sem esses utm_content, com `utm_term` que tem "fono" / "ocupacional" | fono / TO (301) |
+| /lp1 com qualquer outra coisa (link sem UTM, Instagram, impresso) | / (301) |
 | /primeira-visita (QR code) | /fonoaudiologia-salvador/ (302) |
 
-A query string vai junto (UTMs, gclid). Testado num Apache local com o `.htaccess` do
-WordPress embaixo, antes de publicar.
+A query string vai junto (UTMs, gclid). Os anúncios mandam no `utm_content` o ID da tabela:
+é o que veio em 100% dos leads pagos da /lp1 no Kommo. O nome escrito e a palavra-chave são
+reserva, para link montado à mão e anúncio com ID novo. Testado num Apache local com o
+`.htaccess` do WordPress embaixo, antes de publicar.
 
 **Segredos** (em **Settings > Secrets and variables > Actions**, iguais nos três
 repositórios da Despertar):
@@ -175,7 +178,8 @@ igual. Isso foi testado.
 ## Formulário e envio do lead
 
 Campos: nome, WhatsApp, "Para quem é o atendimento?" (obrigatório) e "Alguém indicou a
-Despertar?" (opcional). As opções são as do LEIA-ME do pacote. Junto vão a origem da
+Despertar?" (obrigatório desde 12/2026: é o que mostra o encaminhamento por escola e
+pediatra; o PHP não exige, para página antiga aberta no navegador não perder lead). As opções são as do LEIA-ME do pacote. Junto vão a origem da
 visita (utm_source, utm_medium, utm_campaign, utm_content, utm_term, gclid, gbraid, wbraid
 e fbclid), o referrer e a URL de chegada (`src/lib/rastreio.ts`, igual nas três páginas).
 
@@ -189,6 +193,8 @@ e fbclid), o referrer e a URL de chegada (`src/lib/rastreio.ts`, igual nas três
   n8n grava em "Data do clique" a hora do envio. Hoje o n8n põe esse campo na nota do card;
   para gravar em "Data do clique", o fluxo precisa ler `data_do_clique` (no nó "Ler
   formulário", pô-lo entre os técnicos, e no "Decidir e montar" usar ele no lugar de `d.ts`).
+  **Não renomeie o campo "Data do clique" no Kommo:** o n8n acha os campos pelo nome, e o
+  campo pararia de ser preenchido.
 - gbraid e wbraid são o que o Google manda no lugar do gclid em parte dos cliques de
   iPhone. O n8n grava o primeiro que vier no campo gclid.
 
