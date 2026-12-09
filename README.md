@@ -176,9 +176,21 @@ igual. Isso foi testado.
 
 Campos: nome, WhatsApp, "Para quem é o atendimento?" (obrigatório) e "Alguém indicou a
 Despertar?" (opcional). As opções são as do LEIA-ME do pacote. Junto vão a origem da
-visita (utm_source, utm_medium, utm_campaign, utm_content, utm_term, gclid e fbclid),
-o referrer e a URL de chegada. A origem fica guardada na sessão, então quem chega com UTM,
-passa pela página de fono e volta não perde a origem.
+visita (utm_source, utm_medium, utm_campaign, utm_content, utm_term, gclid, gbraid, wbraid
+e fbclid), o referrer e a URL de chegada (`src/lib/rastreio.ts`, igual nas três páginas).
+
+- **Clique de anúncio** (chegada com qualquer um desses parâmetros) fica guardado no
+  `localStorage` por **90 dias**, a janela de clique do Google Ads. Quem clica no anúncio de
+  fono e volta dias depois pela home, sem a query string, chega no Kommo com o gclid e as
+  UTMs do clique. Vale o último clique com parâmetro (o mesmo critério do n8n).
+- **Chegada orgânica** fica só na sessão: a primeira página da visita vale até o envio.
+- Se o clique foi em outra visita (mais de 30 min antes do envio), vai também
+  `data_do_clique` (Brasília, `2026-12-05T21:04:10-03:00`). No mesmo acesso não vai, porque o
+  n8n grava em "Data do clique" a hora do envio. Hoje o n8n põe esse campo na nota do card;
+  para gravar em "Data do clique", o fluxo precisa ler `data_do_clique` (no nó "Ler
+  formulário", pô-lo entre os técnicos, e no "Decidir e montar" usar ele no lugar de `d.ts`).
+- gbraid e wbraid são o que o Google manda no lugar do gclid em parte dos cliques de
+  iPhone. O n8n grava o primeiro que vier no campo gclid.
 
 O formulário manda o lead para `/api/lead/` (o `public/api/lead/index.php`), que valida e
 repassa para uma **automação no n8n**, que cria o card no Kommo. O webhook desta página
@@ -199,6 +211,8 @@ repassa para uma **automação no n8n**, que cria o card no Kommo. O webhook des
   "utm_content": "200634454234",
   "utm_term": "...",
   "gclid": "...",
+  "gbraid": "",
+  "wbraid": "",
   "fbclid": "",
   "referrer": "",
   "pagina_de_entrada": "https://despertaresi.com.br/?utm_source=google&...",
