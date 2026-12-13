@@ -281,3 +281,21 @@ nem fica acessível pela web, e vale para as três páginas.
       com o link da bio do Instagram (`utm_source=instagram&utm_medium=social&utm_campaign=bio`).
 - [ ] **PHP do site:** o WordPress roda em PHP 7.4, sem atualização de segurança desde
       2022. O PHP do lead é compatível com ele, mas vale subir a versão.
+
+## A equipe
+
+Os cards ficam em `conteudo/pagina.html`, na seção `#equipe` (na home, um acordeão por
+especialidade, com a contagem "N profissionais" no `<small>` de cada uma). A lista atual
+veio do documento "LISTA - PROFISSIONAIS + FOTO" da clínica, em 12/2026. Para incluir
+ou trocar alguém:
+
+1. Foto em `public/imagens/dsp-lp-equipe-nome.webp`, em WebP, retrato 4:5 (420×525), com
+   o rosto inteiro e respiro: a cliente não quer recorte apertado.
+2. Copie um `<article class="dsp-lp-membro">` e troque foto, `alt`, `width`/`height`,
+   nome, cargo e registro. Sem registro, apague o `<p class="dsp-lp-membro__registro">`.
+   O caminho do WordPress no `src` é trocado sozinho pelo de `public/imagens/`.
+3. Registro no padrão do conselho: `CRFa 4.00000`, `CRP 03/00000`, `CREFITO-7/00000-TO`
+   (ou `-F` na fisioterapia), com a barra antes do número.
+4. Quem aparece em mais de uma página (home, fono, TO) muda nas três.
+5. Só nome, foto, cargo e registro vão para o site. A lista da clínica traz aniversário,
+   telefone e e-mail: isso não entra.
