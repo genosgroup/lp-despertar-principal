@@ -178,8 +178,10 @@ igual. Isso foi testado.
 ## Formulário e envio do lead
 
 Campos: nome, WhatsApp, "Para quem é o atendimento?" (obrigatório) e "Alguém indicou a
-Despertar?" (obrigatório desde 12/2026: é o que mostra o encaminhamento por escola e
-pediatra; o PHP não exige, para página antiga aberta no navegador não perder lead). As opções são as do LEIA-ME do pacote. Junto vão a origem da
+Despertar?" (obrigatório só na home, desde 12/2026: é o que mostra o encaminhamento por
+escola e pediatra. Na fono e na TO é opcional, a pedido da cliente; quem decide é
+`QUEM_INDICOU_OBRIGATORIA` em `src/lib/lead.ts`. O PHP não exige em nenhuma, para página
+antiga aberta no navegador não perder lead). As opções são as do LEIA-ME do pacote. Junto vão a origem da
 visita (utm_source, utm_medium, utm_campaign, utm_content, utm_term, gclid, gbraid, wbraid
 e fbclid), o referrer e a URL de chegada (`src/lib/rastreio.ts`, igual nas três páginas).
 
